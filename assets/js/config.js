@@ -3,7 +3,7 @@
 // ------------------------------------------------------------------
 window.SITE = {
   // Colour option: "navy" or "ember"
-  theme: "navy",
+  theme: "ember",
 
   // Links
   portalUrl: "https://script.google.com/macros/s/AKfycbyzb07WHPt_C_IpH_BIuq0p3Q1HjXHKVz_l2b9uZAPpe_Zt3LA9ov5zRqyv_-5WmEbEfw/exec",
