@@ -5,6 +5,9 @@ window.SITE = {
   // Colour option: "navy" or "ember"
   theme: "ember",
 
+  // Portal: the API address is your Apps Script web app; portalUrl is where the site's buttons go
+  portalApiUrl: "https://script.google.com/macros/s/AKfycbyzb07WHPt_C_IpH_BIuq0p3Q1HjXHKVz_l2b9uZAPpe_Zt3LA9ov5zRqyv_-5WmEbEfw/exec",
+
   // Links
   portalUrl: "https://script.google.com/macros/s/AKfycbyzb07WHPt_C_IpH_BIuq0p3Q1HjXHKVz_l2b9uZAPpe_Zt3LA9ov5zRqyv_-5WmEbEfw/exec",
   profilePdfUrl: "https://drive.google.com/file/d/1IPkt0X8iA5ubmwhhXoo0kYlODZ4y55Pt/view",
