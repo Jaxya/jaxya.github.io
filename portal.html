@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trainer portal · Jesu Arockia Xavier</title>
+  <meta name="description" content="Training providers and organisations: register, sign in, check availability and request a soft booking.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/portal.css?v=3">
+  <script src="assets/js/config.js?v=3"></script>
+</head>
+<body class="portal">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Jesu Arockia Xavier</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="index.html#who">Who it's for</a>
+      <a href="index.html#courses">Courses</a>
+      <a href="index.html#creds">Credentials</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <span class="menu-actions">
+        <span id="who" class="who"></span>
+        <button type="button" id="outBtn" class="btn btn-outline btn-sm" hidden>Sign out</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap pmain">
+
+  <!-- Signed out -->
+  <section id="vOut">
+    <p class="eyebrow">Trainer portal</p>
+    <h1 class="ptitle">Check my availability and book dates</h1>
+    <p class="muted measure">For training providers and organisations. Register once, and after approval sign in with a one-time code to see my live calendar, rate card and documents, and request dates.</p>
+
+    <ol class="steps psteps">
+      <li><h3>Register</h3><p>Fill in your organisation's details once.</p></li>
+      <li><h3>Get approved</h3><p>I review every registration, usually within one working day, and email you.</p></li>
+      <li><h3>Sign in</h3><p>Use your work email and a 6-digit code. No password needed.</p></li>
+    </ol>
+
+    <div class="pgrid">
+      <section class="card pcard" id="register" aria-labelledby="regH">
+        <p class="stepno">Step 1</p>
+        <h2 id="regH">Register your organisation</h2>
+        <p class="hint">First time here? You only need to do this once.</p>
+        <form id="regForm" novalidate>
+          <label for="rCompany">Company name *</label><input id="rCompany" autocomplete="organization" required>
+          <label for="rContact">Your name *</label><input id="rContact" autocomplete="name" required>
+          <label for="rEmail">Work email *</label><input id="rEmail" type="email" autocomplete="email" required>
+          <label for="rPhone">Phone (with country code)</label><input id="rPhone" type="tel" autocomplete="tel">
+          <label for="rCountry">Country *</label>
+          <select id="rCountry" required>
+            <option value="">Select</option><option>Malaysia</option><option>Singapore</option><option>United Kingdom</option>
+            <option>Indonesia</option><option>Thailand</option><option>Philippines</option><option>Australia</option>
+            <option>India</option><option>United States</option><option>Other</option>
+          </select>
+          <label for="rInterests">Training areas you are interested in</label>
+          <textarea id="rInterests" rows="3" placeholder="For example: Azure AI, AWS, Power BI, Microsoft Fabric, Claude AI"></textarea>
+          <div class="check"><input type="checkbox" id="rConsent"><label for="rConsent">I agree that my contact details will be stored and used only to manage training enquiries and bookings with Jesu Arockia Xavier, and will not be shared with third parties.</label></div>
+          <div class="prow"><button type="submit" class="btn btn-primary" id="regBtn">Register</button></div>
+        </form>
+        <div id="rMsg" class="pmsg" role="status" hidden></div>
+      </section>
+
+      <div class="pstack">
+        <section class="card pcard">
+          <p class="stepno">Step 2</p>
+          <h2>Wait for approval</h2>
+          <p class="hint nomb">I review every registration personally, usually within one working day. You'll get an email from <b>Xavier – Trainer Bookings</b> as soon as your access is active. If you don't see it, please check your spam or junk folder.</p>
+        </section>
+
+        <section class="card pcard" id="signin" aria-labelledby="sinH">
+          <p class="stepno">Step 3</p>
+          <h2 id="sinH">Sign in</h2>
+          <p class="hint">Already approved? Enter your work email and I'll send you a 6-digit code.</p>
+          <form id="s1">
+            <label for="sEmail">Work email</label>
+            <input id="sEmail" type="email" autocomplete="email" required>
+            <div class="prow"><button type="submit" class="btn btn-hi" id="codeBtn">Email me a sign-in code</button></div>
+          </form>
+          <form id="s2" hidden>
+            <label for="sCode">6-digit code</label>
+            <input id="sCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+            <div class="prow"><button type="submit" class="btn btn-primary" id="inBtn">Sign in</button><button type="button" class="btn btn-outline" id="diffBtn">Use a different email</button></div>
+          </form>
+          <div id="sMsg" class="pmsg" role="status" hidden></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signed in -->
+  <section id="vIn" hidden>
+    <p class="eyebrow">Trainer portal</p>
+    <h1 class="ptitle" id="hello">Welcome</h1>
+    <p class="muted measure">Check my availability, request a soft booking, or download the documents you need.</p>
+
+    <div class="ptabs" role="tablist">
+      <button type="button" role="tab" id="tAvail" aria-selected="true">Availability</button>
+      <button type="button" role="tab" id="tReq" aria-selected="false">My requests</button>
+      <button type="button" role="tab" id="tDocs" aria-selected="false">Documents</button>
+    </div>
+
+    <div id="pAvail" class="pavail">
+      <div class="card pcard">
+        <div class="calbar">
+          <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+          <div class="mlabel" id="monthLbl" aria-live="polite"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="nextBtn">Next</button>
+        </div>
+        <div class="cal" id="cal"><p class="muted">Loading your calendar…</p></div>
+        <div class="legend"><span class="l1">Available</span><span class="l4">On hold</span><span class="l5">Booked</span><span class="l2">Not available</span><span class="l3">Selected</span></div>
+        <p class="calnote">"On hold" dates are soft-booked and awaiting confirmation, so they may become available later. Days marked "Your…" or "Requested" are your own requests.</p>
+      </div>
+      <div class="card pcard">
+        <h2>Request a soft booking</h2>
+        <p class="hint" id="selInfo">Select available days on the calendar.</p>
+        <form id="bForm">
+          <label for="bCourse">Course name *</label><input id="bCourse" placeholder="For example: AI-102 Azure AI Engineer" required>
+          <label for="bNotes">Notes (location, delivery mode, participants)</label><textarea id="bNotes" rows="4"></textarea>
+          <div class="prow"><button type="submit" class="btn btn-primary" id="bBtn" disabled>Request soft booking</button></div>
+        </form>
+        <div id="bMsg" class="pmsg" role="status" hidden></div>
+      </div>
+    </div>
+
+    <div id="pReq" class="card pcard" hidden>
+      <div class="tscroll"><table class="ptable"><thead><tr><th>Reference</th><th>Dates</th><th>Course</th><th>Requested</th><th>Status</th></tr></thead><tbody id="reqBody"></tbody></table></div>
+    </div>
+
+    <div id="pDocs" class="card pcard" hidden>
+      <p class="hint">If a download does not start, use "Email to me" and the file will arrive as an attachment.</p>
+      <div class="tscroll"><table class="ptable"><thead><tr><th>Document</th><th>Size</th><th></th></tr></thead><tbody id="docBody"></tbody></table></div>
+      <div id="dMsg" class="pmsg" role="status" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h2>Questions first? Message me.</h2>
+        <p data-text="email"></p>
+      </div>
+      <div class="foot-btns">
+        <a data-link="whatsapp" data-track="whatsapp" class="btn btn-light">WhatsApp</a>
+        <a data-link="email" data-track="email" class="btn btn-ghost">Email</a>
+        <a data-link="linkedin" data-track="linkedin" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+    <p class="fine">Details given when registering are used only to manage training enquiries and bookings, and are not shared with third parties.</p>
+    <p class="fine">© <span id="year">2026</span> Jesu Arockia Xavier · Petaling Jaya, Malaysia</p>
+  </div>
+</footer>
+
+<script src="assets/js/portal.js?v=3"></script>
+</body>
+</html>
