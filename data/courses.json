@@ -1,0 +1,47 @@
+{
+  "areas": [
+    { "name": "AI & Agents", "summary": "Claude, Copilot, Gemini, ChatGPT and building your own agents." },
+    { "name": "Cloud", "summary": "Design, secure and run workloads on AWS and Azure." },
+    { "name": "Data", "summary": "Analysis, engineering and science, from Excel to Fabric." },
+    { "name": "Automation", "summary": "Power Platform, RPA and Python to take the busywork away." }
+  ],
+  "courses": [
+    { "area": "AI & Agents", "name": "Claude AI for business teams", "code": "Custom", "new": true },
+    { "area": "AI & Agents", "name": "Microsoft 365 Copilot at work", "code": "Custom" },
+    { "area": "AI & Agents", "name": "Build agents with Copilot Studio", "code": "DW-102" },
+    { "area": "AI & Agents", "name": "ChatGPT and Gemini for productivity", "code": "Custom" },
+    { "area": "AI & Agents", "name": "Azure AI Engineer", "code": "AI-102" },
+    { "area": "AI & Agents", "name": "Azure AI Fundamentals", "code": "AI-900" },
+    { "area": "AI & Agents", "name": "AWS Generative AI Developer", "code": "AIP-C01" },
+    { "area": "AI & Agents", "name": "Certified AI Practitioner", "code": "AIP-210" },
+
+    { "area": "Cloud", "name": "Azure Solutions Architect", "code": "AZ-305" },
+    { "area": "Cloud", "name": "Azure Security Engineer", "code": "AZ-500" },
+    { "area": "Cloud", "name": "Azure DevOps Engineer", "code": "AZ-400" },
+    { "area": "Cloud", "name": "Azure Virtual Desktop", "code": "AZ-140" },
+    { "area": "Cloud", "name": "AWS Solutions Architect – Associate", "code": "SAA-C03" },
+    { "area": "Cloud", "name": "AWS Solutions Architect – Professional", "code": "SAP-C02" },
+    { "area": "Cloud", "name": "Azure for SAP Workloads", "code": "AZ-120" },
+    { "area": "Cloud", "name": "Azure Fundamentals", "code": "AZ-900" },
+    { "area": "Cloud", "name": "AWS Developer", "code": "DVA-C02" },
+    { "area": "Cloud", "name": "AWS SysOps Administrator", "code": "SOA-C02" },
+    { "area": "Cloud", "name": "AWS Cloud Practitioner", "code": "CLF-C01" },
+
+    { "area": "Data", "name": "Power BI Data Analyst", "code": "PL-300" },
+    { "area": "Data", "name": "Fabric Analytics Engineer", "code": "DP-600" },
+    { "area": "Data", "name": "Azure Data Engineer", "code": "DP-203" },
+    { "area": "Data", "name": "Azure Data Scientist", "code": "DP-100" },
+    { "area": "Data", "name": "Data Science with Python", "code": "Custom" },
+    { "area": "Data", "name": "Data Analysis and Visualization with Excel", "code": "Custom" },
+    { "area": "Data", "name": "Azure Database Administrator", "code": "DP-300" },
+    { "area": "Data", "name": "Certified Data Science Practitioner", "code": "DSP-210" },
+    { "area": "Data", "name": "SAP Analytics Cloud", "code": "Custom" },
+
+    { "area": "Automation", "name": "Power Platform Functional Consultant", "code": "PL-200" },
+    { "area": "Automation", "name": "Power Platform Developer", "code": "PL-400" },
+    { "area": "Automation", "name": "Power Automate RPA Developer", "code": "PL-500" },
+    { "area": "Automation", "name": "Power Platform Fundamentals", "code": "PL-900" },
+    { "area": "Automation", "name": "Excel with Python", "code": "Custom" },
+    { "area": "Automation", "name": "DevOps Foundation", "code": "Custom" }
+  ]
+}

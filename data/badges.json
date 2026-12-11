@@ -1,0 +1,17 @@
+{
+  "note": "image can be a Credly image link or a file you put in assets/badges/, e.g. assets/badges/ai-102.png",
+  "badges": [
+    { "name": "Microsoft Certified Trainer 2026", "issuer": "Microsoft", "image": "https://images.credly.com/images/0e03b9cb-3742-424d-83f4-d268411d2e98/blob" },
+    { "name": "Champion – Authorized Instructor", "issuer": "AWS", "image": "https://images.credly.com/images/6a23d249-d0c4-4bfb-9920-f7f6700c283e/image.png" },
+    { "name": "Generative AI Developer – Professional", "issuer": "AWS", "image": "https://images.credly.com/images/52c6e5ac-9516-4944-a4df-e31b23c9bbf2/blob" },
+    { "name": "Solutions Architect – Professional", "issuer": "AWS", "image": "https://images.credly.com/images/2d84e428-9078-49b6-a804-13c15383d0de/image.png" },
+    { "name": "DevOps Engineer – Professional", "issuer": "AWS", "image": "https://images.credly.com/images/bd31ef42-d460-493e-8503-39592aaf0458/image.png" },
+    { "name": "Machine Learning Engineer – Associate", "issuer": "AWS", "image": "https://images.credly.com/images/1a634b4e-3d6b-4a74-b118-c0dcb429e8d2/image.png" },
+    { "name": "Data Engineer – Associate", "issuer": "AWS", "image": "https://images.credly.com/images/e5c85d7f-4e50-431e-b5af-fa9d9b0596e7/image.png" },
+    { "name": "CompTIA DataAI", "issuer": "CompTIA", "image": "https://images.credly.com/images/3da804aa-1ea4-4248-9ad6-1ca479a72ce1/blob" },
+    { "name": "Certified AI Professional (CAIP)", "issuer": "PECB", "image": "https://images.credly.com/images/809ba481-569d-4846-b92e-bae6e33f51ee/blob" },
+    { "name": "AI Practitioner", "issuer": "AWS", "image": "https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png" },
+    { "name": "CompTIA Data+", "issuer": "CompTIA", "image": "https://images.credly.com/images/eef81318-aaa6-4e40-83bd-d40a6ee27b28/blob" },
+    { "name": "Instructor Recognition – 100 Classes Delivered", "issuer": "Skillable", "image": "https://images.credly.com/images/623a9b56-1132-442b-8ec3-1af85877f5c3/image.png" }
+  ]
+}

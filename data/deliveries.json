@@ -1,0 +1,10 @@
+{
+  "note": "SAMPLE ENTRIES - replace before going live. Course and month only; no client names.",
+  "upcoming": [
+    { "month": "Jan 2027", "course": "AI-102 Azure AI Engineer" },
+    { "month": "Jan 2027", "course": "Claude AI for business teams" },
+    { "month": "Feb 2027", "course": "DP-600 Fabric Analytics Engineer" },
+    { "month": "Mar 2027", "course": "SAA-C03 AWS Solutions Architect" }
+  ],
+  "recent": []
+}
