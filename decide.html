@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Booking decision · Trainer portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <link rel="stylesheet" href="assets/css/portal.css?v=4">
+  <style>
+    .dcard{max-width:640px;margin:0 auto}
+    .dstate{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .dicon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 40px;background:var(--mist)}
+    .dicon.ok{background:#EAF7EF}.dicon.warn{background:#FFF3E0}.dicon.bad{background:#FCE8EC}
+    .dstate h1{font-size:28px;line-height:1.2;margin:0}
+    .dsum{background:var(--cloud);border:1px solid var(--frost);border-radius:var(--r-card);padding:16px;font-size:15px;color:var(--slate);margin-top:20px}
+    .spin{width:20px;height:20px;border:3px solid var(--frost);border-top-color:var(--primary);border-radius:50%;animation:sp 0.8s linear infinite}
+    @keyframes sp{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body class="portal">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Jesu Arockia Xavier</a>
+    <span class="who">Trainer portal · owner decision</span>
+  </div>
+</header>
+
+<main class="wrap pmain">
+  <section class="card pcard dcard" aria-live="polite">
+    <div class="dstate"><div class="dicon" id="icon"><div class="spin" aria-hidden="true"></div></div><h1 id="title">Working on it…</h1></div>
+    <p id="msg" class="muted">Recording your decision. This takes a few seconds.</p>
+    <div id="sum" class="dsum" hidden></div>
+    <div class="prow"><a href="https://docs.google.com/spreadsheets/d/1JxKgCgmp2CwOOcNeYs_PWOAwq4Nyr2Cx2KzUzoJ_y4w/edit" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Open TOP Control sheet</a></div>
+  </section>
+</main>
+
+<script src="assets/js/config.js?v=4"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SITE || {};
+  var q = new URLSearchParams(location.search);
+  var p = { a: q.get('a') || '', id: q.get('id') || '', g: q.get('g') || '', k: q.get('k') || '' };
+  var $ = function (id) { return document.getElementById(id); };
+  var ICON = {
+    ok: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B45" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+    warn: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A5B12" stroke-width="2.5" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>',
+    bad: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9B2C47" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  function show(kind, title, msg, sum) {
+    $('icon').className = 'dicon ' + kind; $('icon').innerHTML = ICON[kind];
+    $('title').textContent = title; $('msg').textContent = msg;
+    if (sum) { $('sum').textContent = sum; $('sum').hidden = false; }
+  }
+  // Drop the signed link from the address bar and history once read
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+
+  if (!p.a || !p.id || !p.k || !S.portalApiUrl) {
+    show('bad', 'Link not valid', 'This approval link is incomplete. Please use the button in the original email.');
+    return;
+  }
+  fetch(S.portalApiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'decide', a: p.a, id: p.id, g: p.g, k: p.k }) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res.ok) { show('bad', 'Not done', res.error || 'Something went wrong. Please try the button in the email again.'); return; }
+      var m = res.data.message || '', before = res.data.before || '';
+      if (/^No change made/.test(m)) show('warn', 'Already decided', m, before);
+      else if (/^Not approved/.test(m)) show('warn', 'Not approved', m, before);
+      else if (/^Declined/.test(m)) show('ok', 'Declined', m, before);
+      else show('ok', 'Approved', m, before);
+    })
+    .catch(function () { show('bad', 'Could not connect', 'Please check your connection and press the button in the email again. If your decision was already recorded, the page will say so.'); });
+})();
+</script>
+</body>
+</html>
