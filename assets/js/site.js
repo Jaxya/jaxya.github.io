@@ -13,7 +13,10 @@
   var wa = S.whatsappNumber ? 'https://wa.me/' + String(S.whatsappNumber).replace(/\D/g, '') : '';
   var mail = S.email ? 'mailto:' + S.email : '';
   var links = {
-    portal: S.portalUrl, pdf: S.profilePdfUrl, email: mail, linkedin: S.linkedinUrl,
+    portal: S.portalUrl,
+    signin: S.portalUrl ? S.portalUrl + (/^https?:/.test(S.portalUrl) ? '' : '#signin') : '',
+    register: S.portalUrl ? S.portalUrl + (/^https?:/.test(S.portalUrl) ? '' : '#register') : '',
+    pdf: S.profilePdfUrl, email: mail, linkedin: S.linkedinUrl,
     credly: S.credlyUrl, mslearn: S.msLearnTranscriptUrl, whatsapp: wa,
     ask: wa || (S.email ? 'mailto:' + S.email + '?subject=' + encodeURIComponent('Question about training and certification') : '')
   };
